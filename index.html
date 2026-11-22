@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>pixel art portfolio · retora</title>
+  <script src="./hammer.min.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="portfolio">
+  <h1>Welcome to my portfolio!</h1>
+  <div class="subhead">
+    <p>Welcome to my portfolio. Here is where I post artworks for the public view.</p>
+    <p>⚠ There are NSFW canvases in this art repository. If you are underage or simply dislike this kind of art, dont reveal the blurred pictures.</p>
+    <p>That said, have fun!</p>
+  </div>
+  <div class="grid" id="imageGrid"></div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-stage" id="lightboxStage"></div>
+  <div class="lightbox-title-band" id="lightboxTitleBand">
+    <span class="marquee-inner" id="lightboxTitleInner"></span>
+  </div>
+  <button class="lightbox-nav prev" id="prevBtn" aria-label="previous image">‹</button>
+  <button class="lightbox-nav next" id="nextBtn" aria-label="next image">›</button>
+  <button class="lightbox-play" id="playBtn" aria-label="play timelapse">Play Timelapse</button>
+  <button class="lightbox-close" id="closeBtn" aria-label="close lightbox">✕</button>
+  <div class="lightbox-counter" id="counter">1 / 1</div>
+</div>
+
+<div class="lightbox" id="timelapse">
+  <video controls id="timelapseVideo"></video>
+  <button class="lightbox-close" id="timelapseCloseBtn" aria-label="close timelapse">✕</button>
+</div>
+
+<script src="./script.js"></script>
+
+</body>
+</html>
