@@ -9,15 +9,15 @@
     return array;
   }
 
-  const items = [
-    { src: './images/itch-io-link.png', title: 'Interactive Commissions Table. Visit <a href="https://retora.itch.io/commissions">https://retora.itch.io/commissions</a> or scan de QR' },
+  let items = [
+    { src: './images/itch-io-link.png', title: 'Interactive Commissions Table. Visit <a href="https://retora.itch.io/commissions" target="_blank">https://retora.itch.io/commissions</a> or scan de QR' },
     ...shuffle([
       { src: './images/fresh-and-sexy.png', title: 'Fresh And Sexy', nsfw: true },
       { src: './images/a-cow-girl.png', title: 'A Cow Girl', nsfw: true },
       { src: './images/a-cow-girl-palette.png', title: 'A Cow Girl (palette)', nsfw: true },
       { src: './images/lineless-portrait.png', title: 'Lineless Style Portrait' },
       { src: './images/pink-haired-girl-palette.png', title: 'Pink Haired Girl (palette)' },
-      { src: './images/python-machine-learning.gif', title: 'Python Machind Learning' },
+      { src: './images/python-machine-learning.gif', title: 'Python Machine Learning' },
       { src: './images/lady-of-red.png', title: 'Lady Of Red' },
       { src: './images/lady-of-red-palette.png', title: 'Lady Of Red (palette)' },
       { src: './images/breasts-color-study.png', title: 'Breasts Color Study', nsfw: true },
@@ -33,14 +33,14 @@
       { src: './images/halloween-anim.gif', title: 'Suika-chan. A loop made for Halloween' },
       { src: './images/its-heart-shaped.png', timelapseSrc: './images/its-heart-shaped-timelapse.mp4', title: 'It\'s heart-shaped', nsfw: true },
       { src: './images/furry-commission.png', title: 'A furry commission I made' },
-      { src: './images/ridiculous-woman-proportions-practice.png', timelapseSrc: './images/ridiculous-woman-proportions-practice.webm', title: 'Ridiculous Woman Proportions Practice', nsfw: true },
+      { src: './images/ridiculous-woman-proportions-practice.png', timelapseSrc: './images/ridiculous-woman-proportions-practice-timelapse.webm', title: 'Ridiculous Woman Proportions Practice', nsfw: true },
       { src: './images/lips-practice.png', timelapseSrc: './images/lips-timelapse.mp4', title: 'Lips Practice' },
       { src: './images/blonde-girl.png', timelapseSrc: './images/blonde-girl-timelapse.mp4', title: 'Blonde Girl', nsfw: true },
       { src: './images/elf-girl-nsfw.png', title: 'Elf Girl NSFW', nsfw: true },
       { src: './images/commission.png', timelapseSrc: './images/commission_timelapse.mp4', title: 'A commission I made' },
       { src: './images/elf-butt.png', title: 'Elf Butt', nsfw: true },
       { src: './images/nude.png', title: 'Nude', nsfw: true },
-      { src: './images/nude-tick-line.png', title: 'Tick Line Style Nude', nsfw: true },
+      { src: './images/nude-tick-line.png', timelapseSrc: './images/nude-tick-line-timelapse.webm', title: 'Tick Line Style Nude', nsfw: true },
       { src: './images/boxer.png', title: 'Boxer Girl', nsfw: true },
       { src: './images/ash.png', title: 'A commission I made', nsfw: true },
       { src: './images/just... stay....gif', title: 'Just... Stay...' },
@@ -57,6 +57,7 @@
   ];
 
   // ---------- DOM ----------
+  const hideNsfwBtn = document.getElementById('hideNsfwBtn');
   const grid = document.getElementById('imageGrid');
   const lightbox = document.getElementById('lightbox');
   const stage = document.getElementById('lightboxStage');
@@ -719,6 +720,12 @@
     if (e.deltaY > 0) animateTo(currentIndex + 1, 1);
     else if (e.deltaY < 0) animateTo(currentIndex - 1, -1);
   }, { passive: false });
+  
+  hideNsfwBtn.addEventListener('click', () => {
+    hideNsfwBtn.disabled = true;
+    items = items.filter(it => !it.nsfw);
+    buildGrid();
+  });
 
   // ---------- INIT ----------
   buildGrid();

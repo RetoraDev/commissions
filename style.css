@@ -15,7 +15,7 @@
   --max-grid-width: 1200px;
   --band-bg: rgba(0, 0, 0, 0.55);
   --band-text: #f1f2f4;
-  --nsfw-blur: 18px;
+  --nsfw-blur: 8px;
   --lb-pad-top: 3.5rem;
   --lb-pad-bottom: 5rem;
   --lb-pad-x: 1rem;
@@ -49,9 +49,39 @@ a {
   color: var(--link);
 }
 
+button {
+  background: rgba(20, 22, 26, 0.85);
+  color: inherit;
+  border: 1px solid var(--border);
+  width: auto; height: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+button:hover { background: var(--accent); color: #0b0b0d; }
+button[disabled] {
+  opacity: 0.5;
+}
+button[disabled]:hover {
+  background: inherit;
+  color: inherit;
+}
+
 .subhead {
-  color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;
+  color: var(--text-muted); margin-bottom: 0.4rem; font-size: 0.95rem;
   padding-left: 1.2rem; border-left: 2px solid var(--border);
+}
+
+.subhead.last {
+  margin-bottom: 2rem;
+}
+
+.footer {
+  color: var(--text-muted);
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  text-align: center;
 }
 
 .grid { column-gap: var(--gap); column-count: 1; }
@@ -119,6 +149,7 @@ a {
 
 .nsfw-toggle:hover {
   color: var(--accent);
+  background: var(--overlay);
   transform: translate(-50%, -50%) scale(1.08);
 }
 
@@ -195,6 +226,7 @@ a {
   display: block;
   max-width: none;
   max-height: none;
+  overflow: hidden;
 }
 
 .lightbox-slide.nsfw:not(.revealed) .zoom-wrap img {
